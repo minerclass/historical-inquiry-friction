@@ -607,9 +607,10 @@
   
     /* NSSLA feedback slide (organizers' required slide, from the presenter FAQ) */
     .slide.feedback-slide { background: #ffffff; color: var(--paper-ink); }
-    .feedback-content { align-content: stretch; height: 100%; }
-    .feedback-figure { position: relative; display: block; height: 100%; min-height: 0; }
-    .feedback-figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    .slide .feedback-content { align-content: center; justify-items: center; }
+    .slide .content > .feedback-figure { zoom: 1 !important; max-width: 100% !important; display: block; }
+    .feedback-figure img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 260px); }
+    @media (max-width: 900px) { .feedback-figure img { max-height: none; width: 100%; } }
 
     /* Survey invitation (approved notice B, verbatim) */
     .survey-layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, 36vh, 410px); gap: clamp(24px, 4vw, 64px); align-items: center; }
