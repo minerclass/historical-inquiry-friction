@@ -653,14 +653,19 @@
     .slide.tight .result-box { min-height: 0; padding: 12px 16px; }
     /* Projector fit: on landscape screens each slide scales its body text by its own --z
        (set on the section), so the slide fills the screen. */
+    /* Short windows: --fit (set by fitSlide in the script) shrinks a slide's body only when it would overflow */
+    @media screen and (min-width: 901px) {
+      .slide .content > :not(h1):not(h2):not(.lead):not(.claim):not(.big):not(.survey-qr) { zoom: var(--fit, 1); }
+      .slide .content > :is(h1, h2, .lead, .claim, .big) { zoom: var(--fit, 1); }
+    }
     @media screen and (min-aspect-ratio: 3/2) and (min-width: 901px) {
-      .slide .content > :not(h1):not(h2):not(.lead):not(.claim):not(.big):not(.survey-qr) { zoom: var(--z, 1); }
+      .slide .content > :not(h1):not(h2):not(.lead):not(.claim):not(.big):not(.survey-qr) { zoom: calc(var(--z, 1) * var(--fit, 1)); }
     }
     /* Center each slide's content between the kicker and the footer (not on phones, where slides scroll) */
-    @media screen and (min-width: 901px) { .slide .content { align-content: center; } }
+    @media screen and (min-width: 901px) { .slide .content { align-content: safe center; } }
     /* Full HD and wider: the base type sizes stop growing, so scale a little further */
     @media screen and (min-aspect-ratio: 3/2) and (min-width: 1800px) {
-      .slide .content > :not(h1):not(h2):not(.lead):not(.claim):not(.big):not(.survey-qr) { zoom: calc(var(--z, 1) * 1.18); }
+      .slide .content > :not(h1):not(h2):not(.lead):not(.claim):not(.big):not(.survey-qr) { zoom: calc(var(--z, 1) * 1.18 * var(--fit, 1)); }
     }
     /* Speaker notes: press N to show or hide them for the current slide */
     body.show-notes .slide.active .speaker-notes { display: block; position: fixed; z-index: 35; left: 20px; bottom: 18px; width: min(46vw, 760px); max-height: 32vh; overflow: auto; padding: 14px 18px; border: 1px solid rgba(248, 242, 232, .25); border-radius: 8px; background: rgba(17, 24, 32, .95); color: #f8f2e8; font-size: clamp(.95rem, 1.15vw, 1.2rem); line-height: 1.4; }
@@ -1268,12 +1273,38 @@
       }
     };
 
+    // Shrink the active slide's body text until it fits between the kicker and the footer.
+    // Does nothing when the slide already fits, or on phones, where slides scroll.
+    const fitQuery = window.matchMedia("(min-width: 901px)");
+    function contentExtent(content) {
+      let top = Infinity, bottom = -Infinity;
+      for (const child of content.children) {
+        const r = child.getBoundingClientRect();
+        if (!r.height) continue;
+        top = Math.min(top, r.top);
+        bottom = Math.max(bottom, r.bottom);
+      }
+      return bottom - top;
+    }
+    function fitSlide(slide = slides[current]) {
+      if (!slide) return;
+      slide.style.removeProperty("--fit");
+      const content = slide.querySelector(".content");
+      if (!content || !fitQuery.matches) return;
+      let fit = 1;
+      while (contentExtent(content) > content.clientHeight + 1 && fit > 0.5) {
+        fit = Math.round((fit - 0.04) * 100) / 100;
+        slide.style.setProperty("--fit", fit);
+      }
+    }
+
     function showSlide(index) {
       current = Math.max(0, Math.min(slides.length - 1, index));
       slides.forEach((slide, i) => slide.classList.toggle("active", i === current));
       counter.textContent = `${current + 1} / ${slides.length}`;
       progressBar.style.width = `${((current + 1) / slides.length) * 100}%`;
       document.title = `${slides[current].dataset.title} | Teaching History Among Algorithms`;
+      fitSlide();
     }
 
     function wireChoiceGroups() {
@@ -1286,6 +1317,7 @@
             options.forEach((item) => item.classList.remove("active"));
             choice.classList.add("active");
             if (resultBox) resultBox.textContent = choice.dataset.result;
+            fitSlide();
           });
         });
       });
@@ -1300,6 +1332,7 @@
           rail.querySelectorAll("button").forEach((item) => item.classList.remove("active"));
           button.classList.add("active");
           result.textContent = button.dataset.result;
+          fitSlide();
         });
       });
     }
@@ -1312,6 +1345,7 @@
           button.classList.add("active");
           const item = frictionContent[button.dataset.tab];
           pane.innerHTML = `<h3>${item.title}</h3><p>${item.body}</p><div class="takeaway">${item.move}</div>`;
+          fitSlide();
         });
       });
     }
@@ -1338,6 +1372,9 @@
     wireRail();
     wireTabs();
     showSlide(0);
+    let fitTimer;
+    window.addEventListener("resize", () => { clearTimeout(fitTimer); fitTimer = setTimeout(() => fitSlide(), 120); });
+    if (document.fonts) document.fonts.ready.then(() => fitSlide());
   </script>
 
   <div class="clip-player" id="clipPlayer" hidden role="dialog" aria-modal="true" aria-labelledby="clipTitle">
