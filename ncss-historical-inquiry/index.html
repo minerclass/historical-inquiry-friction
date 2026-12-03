@@ -662,7 +662,8 @@
       .slide .content > :not(h1):not(h2):not(.lead):not(.claim):not(.big):not(.survey-qr) { zoom: calc(var(--z, 1) * var(--fit, 1)); }
     }
     /* Center each slide's content between the kicker and the footer (not on phones, where slides scroll) */
-    @media screen and (min-width: 901px) { .slide .content { align-content: safe center; } }
+    /* max-content rows: a row never squeezes below its text, so fitSlide sees the real overflow */
+    @media screen and (min-width: 901px) { .slide .content { align-content: safe center; grid-auto-rows: max-content; } }
     /* Full HD and wider: the base type sizes stop growing, so scale a little further */
     @media screen and (min-aspect-ratio: 3/2) and (min-width: 1800px) {
       .slide .content > :not(h1):not(h2):not(.lead):not(.claim):not(.big):not(.survey-qr) { zoom: calc(var(--z, 1) * 1.18 * var(--fit, 1)); }
