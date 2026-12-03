@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Friction Rubric and AI Vetting Checklist | NSSLA 2026 Resource Packet</title>
+  <meta name="description" content="Resource packet from the NSSLA 2026 session Leading with Technoskepticism: the AI Traffic Light, a Pedagogical Friction Rubric for AI-after-thinking tasks, and a Technical and Privacy Vetting Checklist for generative AI tools." />
+  <style>
+    :root {
+      --paper: #fbf8f2;
+      --panel: #f3ede1;
+      --ink: #17212b;
+      --muted: #4d5a64;
+      --line: #d9cfbd;
+      --accent: #1f6f78;
+      --gold-ink: #7a5a10;
+      --red: #a3352b;
+      --yellow: #8a6412;
+      --green: #2f6b3a;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    main { max-width: 920px; margin: 0 auto; padding: 40px 20px 64px; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; margin: 0; }
+    h1 { font-size: clamp(1.9rem, 4.5vw, 2.7rem); margin-top: 6px; }
+    h2 { font-size: clamp(1.4rem, 3vw, 1.85rem); margin-bottom: 8px; }
+    h3 { font-size: 1.1rem; margin: 22px 0 8px; }
+    p { margin: 0 0 12px; }
+    a { color: var(--accent); }
+    .kicker { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-ink); }
+    .byline { color: var(--muted); margin: 10px 0 0; }
+    .intro { margin-top: 20px; font-size: 1.05rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 8px; }
+    .btn {
+      appearance: none; border: 1px solid var(--accent); background: var(--accent); color: #fff;
+      font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 6px; cursor: pointer; text-decoration: none;
+    }
+    .btn.secondary { background: transparent; color: var(--accent); }
+    nav.toc { margin: 22px 0 8px; padding: 14px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+    nav.toc ol { margin: 6px 0 0; padding-left: 20px; }
+    section.part { margin-top: 44px; padding-top: 8px; border-top: 2px solid var(--ink); }
+    .part-label { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 620px; }
+    th, td { text-align: left; vertical-align: top; padding: 10px 12px; border: 1px solid var(--line); }
+    thead th { background: var(--panel); font-size: .85rem; letter-spacing: .02em; }
+    tbody th { font-weight: 700; width: 18%; }
+    .color { font-weight: 700; }
+    .color::before { content: ""; display: inline-block; width: .8em; height: .8em; border-radius: 50%; margin-right: .45em; vertical-align: -.05em; }
+    .c-red { color: var(--red); } .c-red::before { background: var(--red); }
+    .c-yellow { color: var(--yellow); } .c-yellow::before { background: #d9a441; }
+    .c-green { color: var(--green); } .c-green::before { background: var(--green); }
+    .note { padding: 12px 16px; background: var(--panel); border-left: 4px solid var(--accent); border-radius: 0 6px 6px 0; margin: 14px 0; }
+    ul.checklist { list-style: none; padding: 0; margin: 0 0 8px; }
+    ul.checklist li { position: relative; padding: 6px 0 6px 30px; border-bottom: 1px dotted var(--line); }
+    ul.checklist li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 15px; height: 15px; border: 1.5px solid var(--ink); border-radius: 2px; background: #fff; }
+    .tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--gold-ink); border: 1px solid var(--gold-ink); border-radius: 4px; padding: 0 6px; margin-left: 6px; white-space: nowrap; }
+    .fill { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 20px; margin: 10px 0 18px; }
+    .fill div { border-bottom: 1px solid var(--ink); padding: 18px 0 4px; font-size: .85rem; color: var(--muted); }
+    footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+    @media (max-width: 600px) {
+      main { padding: 28px 16px 48px; }
+    }
+    @media print {
+      @page { margin: 0.6in; }
+      body { background: #fff; font-size: 11pt; }
+      main { max-width: none; padding: 0; }
+      .actions, nav.toc { display: none; }
+      section.part { break-before: page; margin-top: 0; }
+      table { min-width: 0; font-size: 9.5pt; }
+      tr, li { break-inside: avoid; }
+      a { color: var(--ink); text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="kicker">NSSLA 2026 &middot; Leading with Technoskepticism &middot; Resource packet</div>
+    <h1>Friction Rubric and AI Vetting Checklist</h1>
+    <p class="byline">Micah J. Miner, CETL, Ed.S. &middot; Director of Innovation &amp; Technology, Beach Park CCSD 3 &middot; Doctoral candidate, National Louis University</p>
+    <p class="intro">Two working tools for social studies leaders, built on one shared model, the AI Traffic Light. The rubric is for curriculum leaders, coaches and classroom-facing educators designing AI-after-thinking tasks. The checklist is for technology directors and data privacy leads deciding which generative AI tools students can reach. Adapt both to your district.</p>
+    <div class="actions">
+      <button class="btn" type="button" onclick="window.print()">Print or save as PDF</button>
+      <a class="btn secondary" href="../">Back to the session slides</a>
+    </div>
+    <nav class="toc" aria-label="Contents">
+      <strong>In this packet</strong>
+      <ol>
+        <li><a href="#traffic-light">The AI Traffic Light</a></li>
+        <li><a href="#rubric">Pedagogical Friction Rubric</a></li>
+        <li><a href="#checklist">Technical and Privacy Vetting Checklist</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <section class="part" id="traffic-light">
+    <div class="part-label">Part 1</div>
+    <h2>The AI Traffic Light</h2>
+    <p>The teacher assigns a color to each task. The color tells students whether generative AI is part of the task and, if so, when. A color never opens a tool that is not on the district&rsquo;s approved list, and district grade-band defaults set the highest color a teacher can choose.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Color</th><th scope="col">What it means for students</th><th scope="col">When to use it</th><th scope="col">Network and device setting</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="color c-red">Red</span></th><td>No AI for this task. The work shows what you can do on your own.</td><td>The task builds or checks a foundational skill: early writing, number sense, a first draft of an argument, a reading response.</td><td>AI tools blocked for the class or task; teacher may direct devices closed.</td></tr>
+          <tr><th scope="row"><span class="color c-yellow">Yellow</span></th><td>AI after thinking. Complete your own attempt first, then use an approved AI tool for a named purpose, such as feedback, a counterexample or a check. Show what you kept, changed or rejected.</td><td>The task has a thinking step worth protecting and a later step where AI can help students reflect or revise.</td><td>Approved AI tools available; student attempt submitted or visible before AI use.</td></tr>
+          <tr><th scope="row"><span class="color c-green">Green</span></th><td>AI is part of the task from the start. Use an approved tool and say how you used it.</td><td>The learning goal is about working with AI: evaluating outputs, comparing sources, prompting, or a skill already secure.</td><td>Approved AI tools available.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><strong>Zero-PII prompt standard.</strong> Under every color, students and staff do not enter names, ID numbers, photos, contact details, grades, health, disability or discipline information about any student into a generative AI tool.</div>
+  </section>
+
+  <section class="part" id="rubric">
+    <div class="part-label">Part 2</div>
+    <h2>Pedagogical Friction Rubric</h2>
+    <p>A practical framework for designing AI-after-thinking classroom tasks and assessments. Teachers and coaches use it to review a task before students see it. It scores the task design, not the student.</p>
+    <div class="fill"><div>Task or assessment</div><div>Course and grade</div><div>Reviewed by and date</div></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Criterion</th><th scope="col">Beginning</th><th scope="col">Developing</th><th scope="col">Established</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Color set</th><td>No AI Traffic Light color stated.</td><td>Color stated, but the reason is unclear to students.</td><td>Color stated, with a reason tied to the learning goal.</td></tr>
+          <tr><th scope="row">Thinking before AI</th><td>Students can reach for AI before attempting the task.</td><td>Students attempt the task first, but the attempt is not visible or collected.</td><td>Students produce a visible attempt before any AI use, and the attempt is part of the assessment.</td></tr>
+          <tr><th scope="row">Purpose of AI use</th><td>AI use is open-ended.</td><td>AI use is limited to a general role (&ldquo;get help&rdquo;).</td><td>AI has a named role in the task, such as feedback, a counterexample or a check.</td></tr>
+          <tr><th scope="row">Evaluating AI output</th><td>Students accept AI output as given.</td><td>Students are asked whether the output is right.</td><td>Students show what they kept, changed or rejected from the AI output and why.</td></tr>
+          <tr><th scope="row">Disclosure</th><td>No expectation that students say how they used AI.</td><td>Students note that they used AI.</td><td>Students describe which tool they used, when and for what.</td></tr>
+          <tr><th scope="row">Assessment</th><td>The grade rests on the final product alone.</td><td>The grade includes some evidence of student thinking.</td><td>The grade rests on student thinking: the attempt, the evaluation and the reflection.</td></tr>
+          <tr><th scope="row">Privacy</th><td>The task could lead students to enter personal information.</td><td>The zero-PII standard is mentioned.</td><td>The task is designed so students have no reason to enter personal information.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="part" id="checklist">
+    <div class="part-label">Part 3</div>
+    <h2>Technical and Privacy Vetting Checklist</h2>
+    <p>A guide for vetting generative AI tools and securing network boundaries. Complete one checklist per tool. A tool is approved only when every item in Sections 1 through 3 is checked or a documented exception is recorded in Section 6.</p>
+    <div class="note">The checklist is written for FERPA and COPPA, with Illinois&rsquo;s Student Online Personal Protection Act (SOPPA) as the state example. Items marked <span class="tag">Illinois example</span> should be replaced with your own state&rsquo;s student privacy law and data privacy agreement requirements.</div>
+    <div class="fill"><div>Tool and vendor</div><div>Requested by</div><div>Grade bands</div></div>
+
+    <h3>1. Request and instructional need</h3>
+    <ul class="checklist">
+      <li>Request submitted through the district&rsquo;s app request process, naming the requester, grade band and intended tasks.</li>
+      <li>Instructional purpose stated, with the highest AI Traffic Light color the tool would be used at.</li>
+      <li>Checked whether an already-approved tool meets the same need.</li>
+    </ul>
+
+    <h3>2. Contract and legal</h3>
+    <ul class="checklist">
+      <li>Signed data privacy agreement in place before use (state model agreement, or a peer district&rsquo;s executed agreement the district can join).</li>
+      <li>Operator and agreement listed publicly as SOPPA requires. <span class="tag">Illinois example</span></li>
+      <li>Breach notification terms and timeline stated in the agreement.</li>
+      <li>Vendor&rsquo;s age terms reviewed against the grade bands requesting it; COPPA consent handled for students under 13.</li>
+      <li>Any parental consent the district requires for additional services is in place.</li>
+    </ul>
+
+    <h3>3. Data practices</h3>
+    <ul class="checklist">
+      <li>Vendor states what student data it collects, including prompts, uploads and outputs.</li>
+      <li>Vendor states whether student data is used to train or improve models, and the agreement prohibits it.</li>
+      <li>Retention and deletion terms stated, including deletion on request and at contract end.</li>
+      <li>Subprocessors, including any underlying model provider, are named.</li>
+      <li>Student sign-in runs through district accounts; no personal accounts or personal email required.</li>
+    </ul>
+
+    <h3>4. AI-specific review</h3>
+    <ul class="checklist">
+      <li>Content safeguards tested at the grade bands requesting the tool.</li>
+      <li>Teachers can see student AI interactions where the task requires it.</li>
+      <li>Vendor documentation on accuracy, bias testing and known limits reviewed.</li>
+      <li>Tool supports a Yellow (AI after thinking) workflow if it will be used at Yellow.</li>
+      <li>Zero-PII prompt standard can be followed in normal use: the tool does not ask students to enter personal information to work.</li>
+    </ul>
+
+    <h3>5. Network boundary controls</h3>
+    <ul class="checklist">
+      <li>Tool added to the allow list only for the grade bands and organizational units approved.</li>
+      <li>Unapproved generative AI sites and extensions blocked for student accounts.</li>
+      <li>Filtering applies on and off campus for school-issued devices.</li>
+      <li>Class-time controls available to teachers where the district uses them.</li>
+      <li>Bandwidth impact considered for tools that stream or generate media.</li>
+    </ul>
+
+    <h3>6. Decision and record</h3>
+    <ul class="checklist">
+      <li>Decision: approved / approved with conditions / denied.</li>
+      <li>Highest AI Traffic Light color allowed, by grade band.</li>
+      <li>Conditions and exceptions recorded.</li>
+      <li>Review date set (no more than one year out, or sooner if vendor terms change).</li>
+      <li>Approved list, handbook and website updated.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>From the NSSLA 2026 session &ldquo;Leading with Technoskepticism: Media Ecology and Infrastructure Friction,&rdquo; December 3, 2026. Adapted from <em>Beyond the Pouch: Governing Chromebook Bypasses and Operationalizing Ethical AI in 1:1 Classrooms</em>, Micah J. Miner&rsquo;s EDSAFE AI Alliance Fellowship capstone (2026&ndash;27, in progress).</p>
+    <p>Licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)</a>. <a href="https://micahminer.com/" target="_blank" rel="noopener">micahminer.com</a></p>
+  </footer>
+</main>
+</body>
+</html>
