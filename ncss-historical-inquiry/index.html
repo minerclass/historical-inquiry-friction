@@ -1287,16 +1287,31 @@
       }
       return bottom - top;
     }
+    // Chrome does not reapply zoom right away when --fit changes, so measuring in a tight loop kept
+    // reading the old size and shrank every slide to the floor until a click re-ran the fit.
+    // Each pass now scales in one step, then rechecks two frames later, once the new zoom is drawn.
+    let fitRun = 0;
     function fitSlide(slide = slides[current]) {
       if (!slide) return;
+      const run = ++fitRun;
       slide.style.removeProperty("--fit");
       const content = slide.querySelector(".content");
       if (!content || !fitQuery.matches) return;
-      let fit = 1;
-      while (contentExtent(content) > content.clientHeight + 1 && fit > 0.5) {
-        fit = Math.round((fit - 0.04) * 100) / 100;
+      let fit = 1, checks = 0;
+      const pass = () => {
+        const extent = contentExtent(content), room = content.clientHeight;
+        if (extent <= room + 1 || fit <= 0.5) return false;
+        fit = Math.max(0.5, Math.floor((fit * (room - 4) / extent) * 100) / 100);
         slide.style.setProperty("--fit", fit);
-      }
+        return true;
+      };
+      // A slide that was just shown measures correctly, so this first pass sizes it before it is drawn.
+      pass();
+      // After a click or resize the first reading can be stale; recheck once the zoom is on screen.
+      const recheck = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (run === fitRun && pass() && ++checks < 6) recheck();
+      }));
+      recheck();
     }
 
     function showSlide(index) {
